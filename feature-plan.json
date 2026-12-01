@@ -94,6 +94,23 @@
       "tests": [
         "tests/copilot-mode-gating.test.js"
       ]
+    },
+    {
+      "id": "copilot-host-variant-gating",
+      "title": "Gate mid-session mode changes for all Copilot host spellings (issue #1133 follow-up)",
+      "status": "done",
+      "acceptance": [
+        "Host identifiers like 'GitHub-Copilot', 'copilot-cli', 'Copilot' are treated as Copilot",
+        "supportsMidSessionUpdate returns false for every Copilot host variant",
+        "getEffectiveMode reports pending mode and next-session message for Copilot host variants",
+        "Non-Copilot hosts still apply mode changes immediately"
+      ],
+      "implementation": [
+        "hooks/ponytail-runtime.js"
+      ],
+      "tests": [
+        "tests/copilot-mode-gating.test.js"
+      ]
     }
   ]
 }

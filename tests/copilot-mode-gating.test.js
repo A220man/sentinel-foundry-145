@@ -38,6 +38,29 @@ describe('Copilot mode gating', () => {
     })
   })
 
+  describe('host variant normalization (issue #1133)', () => {
+    test('treats Copilot host spellings as Copilot for mid-session gating', () => {
+      for (const host of ['GitHub-Copilot', 'copilot-cli', 'Copilot', 'github_copilot']) {
+        expect(supportsMidSessionUpdate(host)).toBe(false)
+      }
+    })
+
+    test('gates mode changes for Copilot host variants', () => {
+      for (const host of ['GitHub-Copilot', 'copilot-cli']) {
+        const result = getEffectiveMode(host, 'ultra', 'lite')
+        expect(result.effectiveMode).toBe('lite')
+        expect(result.pendingMode).toBe('ultra')
+        expect(result.willApplyOnNextSession).toBe(true)
+        expect(result.message).toContain('Takes effect on next session start')
+      }
+    })
+
+    test('keeps non-Copilot hosts immediate', () => {
+      expect(supportsMidSessionUpdate('claude-code')).toBe(true)
+      expect(getEffectiveMode('claude-code', 'ultra', 'lite').effectiveMode).toBe('ultra')
+    })
+  })
+
   describe('getEffectiveMode', () => {
     test('returns session mode for Copilot with pending change', () => {
       const result = getEffectiveMode('copilot', 'full', 'lite')

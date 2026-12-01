@@ -9,6 +9,18 @@
 const SUPPORTED_EVENTS = ['SessionStart', 'UserPromptSubmitted']
 
 /**
+ * Normalizes a host identifier and reports whether it is a Copilot variant.
+ * Matches 'copilot', 'github-copilot', 'copilot-cli', 'Copilot', etc., so that
+ * mid-session gating (issue #1133) applies to every Copilot host spelling.
+ *
+ * @param {string} host - The agent host identifier
+ * @returns {boolean} True if the host is a Copilot variant
+ */
+function isCopilotHost(host) {
+  return typeof host === 'string' && /copilot/i.test(host)
+}
+
+/**
  * Writes hook output for Copilot.
  * For Copilot, additionalContext is only emitted on SessionStart.
  * For other events (including UserPromptSubmitted), an empty object is returned
@@ -43,7 +55,7 @@ function writeHookOutput(event, context, isCopilot = false) {
  */
 function supportsMidSessionUpdate(host) {
   // Copilot does not support mid-session instruction updates via prompt hooks
-  if (host === 'copilot') return false
+  if (isCopilotHost(host)) return false
   // Other hosts may support it
   return true
 }
@@ -58,7 +70,7 @@ function supportsMidSessionUpdate(host) {
  * @returns {Object} Mode info with effective mode and whether it changed
  */
 function getEffectiveMode(host, currentMode, sessionMode) {
-  if (host === 'copilot') {
+  if (isCopilotHost(host)) {
     // For Copilot, the active session uses the mode from SessionStart
     // Mode file changes only affect future sessions
     return {
@@ -82,6 +94,7 @@ function getEffectiveMode(host, currentMode, sessionMode) {
 
 module.exports = {
   writeHookOutput,
+  isCopilotHost,
   supportsMidSessionUpdate,
   getEffectiveMode,
   SUPPORTED_EVENTS
