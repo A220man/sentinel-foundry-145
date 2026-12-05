@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "current_feature": "copilot-mode-gating",
+  "current_feature": "mode-command-validation",
   "features": [
     {
       "id": "windows-project-name-fix",
@@ -110,6 +110,23 @@
       ],
       "tests": [
         "tests/copilot-mode-gating.test.js"
+      ]
+    },
+    {
+      "id": "mode-command-validation",
+      "title": "Validate and normalize mode command arguments",
+      "status": "done",
+      "acceptance": [
+        "Unknown mode spellings are rejected with an Invalid mode message and do not modify the mode file",
+        "Accepted spellings are trimmed and lower-cased before being stored or compared",
+        "An empty mode argument queries the current mode instead of writing",
+        "setDefaultMode rejects unknown modes and stores the normalized value"
+      ],
+      "implementation": [
+        "hooks/ponytail-mode-tracker.js"
+      ],
+      "tests": [
+        "tests/mode-command-validation.test.js"
       ]
     }
   ]
