@@ -4,7 +4,7 @@ Each round completes one feature or repair. Future items are planned, not implem
 
 ## Current round
 
-copilot-mode-gating
+mode-command-validation
 
 ## Roadmap
 
@@ -91,4 +91,18 @@ Acceptance:
 Implementation: `hooks/ponytail-runtime.js`
 
 Tests: `tests/copilot-mode-gating.test.js`
+
+### mode-command-validation — Validate and normalize mode command arguments
+
+Status: done
+
+Acceptance:
+- Unknown mode spellings are rejected with an Invalid mode message and do not modify the mode file
+- Accepted spellings are trimmed and lower-cased before being stored or compared
+- An empty mode argument queries the current mode instead of writing
+- setDefaultMode rejects unknown modes and stores the normalized value
+
+Implementation: `hooks/ponytail-mode-tracker.js`
+
+Tests: `tests/mode-command-validation.test.js`
 
