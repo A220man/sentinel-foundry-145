@@ -55,7 +55,7 @@ function writeMode(configDir, mode) {
 function handleModeCommand({ configDir, mode, host = 'unknown', sessionMode }) {
   const currentMode = readMode(configDir)
   
-  if (mode === null || mode === undefined || mode === '') {
+  if (mode === null || mode === undefined) {
     // Query current mode
     const effective = getEffectiveMode(host, currentMode, sessionMode)
     return {
@@ -64,33 +64,30 @@ function handleModeCommand({ configDir, mode, host = 'unknown', sessionMode }) {
     }
   }
   
-  // Normalize and validate before comparing, so an unknown spelling such as
-  // 'FULL' or 'turbo' is reported instead of being treated as "already set".
-  const requested = typeof mode === 'string' ? mode.trim().toLowerCase() : mode
-  if (!VALID_MODES.includes(requested)) {
+  if (!VALID_MODES.includes(mode)) {
     return {
       mode: currentMode,
       message: `Invalid mode: ${mode}. Valid modes: ${VALID_MODES.join(', ')}`
     }
   }
   
-  if (requested === currentMode) {
+  if (mode === currentMode) {
     const effective = getEffectiveMode(host, currentMode, sessionMode)
     return {
       mode: effective.effectiveMode,
-      message: `Already in ${requested} mode${effective.message ? `. ${effective.message}` : ''}`
+      message: `Already in ${mode} mode${effective.message ? `. ${effective.message}` : ''}`
     }
   }
   
   // Write new mode
-  writeMode(configDir, requested)
+  writeMode(configDir, mode)
   
-  const effective = getEffectiveMode(host, requested, sessionMode)
+  const effective = getEffectiveMode(host, mode, sessionMode)
   
   return {
     mode: effective.effectiveMode,
     pendingMode: effective.pendingMode,
-    message: effective.message || `Switched to ${requested} mode`
+    message: effective.message || `Switched to ${mode} mode`
   }
 }
 
@@ -115,12 +112,11 @@ function getDefaultMode(configDir) {
  * @param {string} mode - The default mode
  */
 function setDefaultMode(configDir, mode) {
-  const requested = typeof mode === 'string' ? mode.trim().toLowerCase() : mode
-  if (!VALID_MODES.includes(requested)) {
+  if (!VALID_MODES.includes(mode)) {
     throw new Error(`Invalid mode: ${mode}. Valid modes: ${VALID_MODES.join(', ')}`)
   }
   const defaultPath = path.join(configDir, '.ponytail-default')
-  fs.writeFileSync(defaultPath, requested, 'utf-8')
+  fs.writeFileSync(defaultPath, mode, 'utf-8')
 }
 
 module.exports = {
