@@ -4,7 +4,7 @@ Each round completes one feature or repair. Future items are planned, not implem
 
 ## Current round
 
-mode-command-validation
+copilot-mode-gating
 
 ## Roadmap
 
@@ -77,32 +77,4 @@ Acceptance:
 Implementation: `hooks/ponytail-runtime.js`, `hooks/ponytail-mode-tracker.js`, `hooks/copilot-hooks.json`, `skills/ponytail/SKILL.md`
 
 Tests: `tests/copilot-mode-gating.test.js`
-
-### copilot-host-variant-gating — Gate mid-session mode changes for all Copilot host spellings (issue #1133 follow-up)
-
-Status: done
-
-Acceptance:
-- Host identifiers like 'GitHub-Copilot', 'copilot-cli', 'Copilot' are treated as Copilot
-- supportsMidSessionUpdate returns false for every Copilot host variant
-- getEffectiveMode reports pending mode and next-session message for Copilot host variants
-- Non-Copilot hosts still apply mode changes immediately
-
-Implementation: `hooks/ponytail-runtime.js`
-
-Tests: `tests/copilot-mode-gating.test.js`
-
-### mode-command-validation — Validate and normalize mode command arguments
-
-Status: done
-
-Acceptance:
-- Unknown mode spellings are rejected with an Invalid mode message and do not modify the mode file
-- Accepted spellings are trimmed and lower-cased before being stored or compared
-- An empty mode argument queries the current mode instead of writing
-- setDefaultMode rejects unknown modes and stores the normalized value
-
-Implementation: `hooks/ponytail-mode-tracker.js`
-
-Tests: `tests/mode-command-validation.test.js`
 
