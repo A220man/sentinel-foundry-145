@@ -26,5 +26,6 @@ describe('Windows path handling', () => {
     expect(base('')).toBe('')
     expect(base('C:')).toBe('C:')
     expect(base('C:\\')).toBe('C:')
+    expect(base('//')).toBe('')
   })
 })
